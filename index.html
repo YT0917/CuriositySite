@@ -13,6 +13,9 @@
         .gradient-text { background: linear-gradient(to right, #60a5fa, #c084fc, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .fade-in { animation: fadeIn 0.5s ease-in-out; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* 画像のフェードイン用 */
+        #fact-image { transition: opacity 0.3s ease-in-out; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -38,49 +41,69 @@
                 <h2 class="text-2xl font-bold text-white flex items-center gap-2">⚡ 今日の「へぇ〜」発見</h2>
                 <button onclick="generateDailyFact()" class="text-sm text-blue-400 hover:text-blue-300 underline cursor-pointer">次を表示</button>
             </div>
+            
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                 <!-- 画像部分 -->
-                <div class="glass-panel rounded-2xl p-1 overflow-hidden relative group h-64 md:h-80 bg-slate-800">
-                    <img id="fact-image" src="" alt="Discovery Image" class="w-full h-full object-cover rounded-xl transition-transform duration-700 group-hover:scale-105">
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent opacity-80"></div>
+                <div class="glass-panel rounded-2xl p-1 overflow-hidden relative group h-64 md:h-80 bg-slate-800 shadow-2xl">
+                    <img id="fact-image" src="" alt="Discovery Image" class="w-full h-full object-cover rounded-xl transform group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent opacity-60 pointer-events-none"></div>
                 </div>
+
                 <!-- テキスト部分 -->
                 <div class="space-y-6">
-                    <div class="glass-panel p-6 rounded-2xl border-l-4 border-blue-500">
-                        <h3 id="fact-title" class="text-xl font-bold text-white mb-2">読み込み中...</h3>
-                        <p id="fact-desc" class="text-slate-300 leading-relaxed">面白い事実を取得しています。</p>
+                    <div class="glass-panel p-6 rounded-2xl border-l-4 border-blue-500 min-h-[160px] flex flex-col justify-center">
+                        <h3 id="fact-title" class="text-2xl font-bold text-white mb-3">読み込み中...</h3>
+                        <p id="fact-desc" class="text-slate-300 leading-relaxed text-lg">面白い事実を取得しています。</p>
                     </div>
+                    
                     <div class="flex gap-4">
-                        <button onclick="likeFact()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-white py-3 rounded-xl font-medium transition-all flex items-center justify-center gap-2">❤️ いいね (<span id="like-count">0</span>)</button>
+                        <button onclick="likeFact()" class="flex-1 bg-slate-800 hover:bg-slate-700 active:scale-95 text-white py-4 rounded-xl font-bold transition-all flex items-center justify-center gap-2 border border-slate-700 hover:border-blue-500">
+                            ❤️ いいね (<span id="like-count">0</span>)
+                        </button>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="border-t border-slate-800 bg-slate-900 py-8">
+    <footer class="border-t border-slate-800 bg-slate-900 py-8 mt-auto">
         <div class="max-w-7xl mx-auto px-4 text-center">
-            <p class="text-slate-500 text-sm">© 2026 Curiosity Hub.</p>
+            <p class="text-slate-500 text-sm">© 2026 Curiosity Hub. Designed for Everyone.</p>
         </div>
     </footer>
 
     <script>
-        // 画像URLを直接指定するように変更（Unsplashの無料素材）
+        // 事実と画像のセット（6個に増量！）
         const facts = [
             { 
                 title: "ハチミツは腐らない", 
-                desc: "考古学者がエジプトのピラミッドで3000年前のハチミツを発見しましたが、それはまだ食べられる状態でした。",
+                desc: "考古学者がエジプトのピラミッドで3000年前のハチミツを発見しましたが、それはまだ食べられる状態でした。水分量が極端に低く、酸性度が高いことが理由です。",
                 image: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=800&q=80" 
             },
             { 
                 title: "タコには3つの心臓がある", 
-                desc: "1つは全身に血液を送り、残り2つはエラに血液を送るために使われます。泳ぐときは全身用の心臓が止まるため、タコは泳ぐのを嫌がります。",
+                desc: "1つは全身に血液を送り、残り2つはエラに血液を送るために使われます。有趣的是，当章鱼游泳时，负责全身供血的心脏会停止跳动，所以它们更喜欢爬行。",
                 image: "https://images.unsplash.com/photo-1545671913-796372b99ffd?auto=format&fit=crop&w=800&q=80" 
             },
             { 
                 title: "雲の重さは500トン", 
-                desc: "ふわふわした入道雲ですが、その平均的な重量は約500トン（象100頭分）もあります。水滴が小さく分散しているため浮いています。",
+                desc: "ふわふわした入道雲ですが、その平均的な重量は約500トン（象100頭分）もあります。水滴が非常に小さく分散しているため、空気抵抗で浮いています。",
                 image: "https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=800&q=80" 
+            },
+            { 
+                title: "バナナはベリーだが、イチゴは違う", 
+                desc: "植物学的な定義では、バナナ、スイカ、カボチャは「ベリー」に分類されますが、イチゴやラズベリーは「集合果」と呼ばれ、ベリーではありません。",
+                image: "https://images.unsplash.com/photo-1528825871115-3581a5387919?auto=format&fit=crop&w=800&q=80" 
+            },
+            { 
+                title: "金星の1日は地球の1年より長い", 
+                desc: "金星は非常にゆっくりと自転しているため、1回転するのに243地球日かかります。一方、太陽を一周する公転周期は225地球日です。",
+                image: "https://images.unsplash.com/photo-1614730341194-75c60740a070?auto=format&fit=crop&w=800&q=80" 
+            },
+            { 
+                title: "人間とバナナのDNAは50%共通", 
+                desc: "驚くことに、人間とバナナのDNAは約50%が共通しています。これは、すべての生物が遠い昔に共通の祖先から分岐したことを示しています。",
+                image: "https://images.unsplash.com/photo-1571771896612-618db6fd7a25?auto=format&fit=crop&w=800&q=80" 
             }
         ];
         
@@ -94,23 +117,32 @@
             document.getElementById('fact-title').innerText = fact.title;
             document.getElementById('fact-desc').innerText = fact.desc;
             
-            // 画像更新（フェードイン効果付き）
+            // 画像更新（フェードアウト→変更→フェードイン）
             const imgEl = document.getElementById('fact-image');
-            imgEl.style.opacity = '0';
+            imgEl.style.opacity = '0'; // 一度透明にする
+            
             setTimeout(() => {
                 imgEl.src = fact.image;
+                // 画像の読み込みが終わったら表示
                 imgEl.onload = () => { imgEl.style.opacity = '1'; };
-            }, 200);
+                // もしキャッシュなどでonloadが発火しない場合の保険
+                setTimeout(() => { imgEl.style.opacity = '1'; }, 500);
+            }, 300);
 
+            // 次の事実に進む（最後まで行ったら最初に戻る）
             currentFactIndex = (currentFactIndex + 1) % facts.length;
         }
 
         function likeFact() {
             likes++;
             document.getElementById('like-count').innerText = likes;
+            // ボタンアニメーション
+            const btn = event.currentTarget;
+            btn.classList.add('scale-95');
+            setTimeout(() => btn.classList.remove('scale-95'), 100);
         }
 
-        // 初期表示
+        // ページが開かれたら最初の事実を表示
         document.addEventListener('DOMContentLoaded', generateDailyFact);
     </script>
 </body>
