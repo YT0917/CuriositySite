@@ -11,10 +11,8 @@
         body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #e2e8f0; overflow-x: hidden; }
         .glass-panel { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1); }
         .gradient-text { background: linear-gradient(to right, #60a5fa, #c084fc, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .fade-in { animation: fadeIn 0.5s ease-in-out; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         
-        /* 画像の代わりに使うグラデーション背景 */
+        /* グラデーション背景（画像の代わり） */
         .fact-bg-1 { background: linear-gradient(135deg, #1e3a8a, #3b82f6); }
         .fact-bg-2 { background: linear-gradient(135deg, #581c87, #a855f7); }
         .fact-bg-3 { background: linear-gradient(135deg, #064e3b, #10b981); }
@@ -32,7 +30,6 @@
                     <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center"><span class="text-white font-bold text-lg">C</span></div>
                     <span class="font-bold text-xl tracking-tight text-white">Curiosity<span class="text-blue-400">Hub</span></span>
                 </div>
-                <!-- 言語切り替えボタン -->
                 <button onclick="toggleLanguage()" id="lang-btn" class="px-3 py-1 rounded-full bg-slate-700 hover:bg-slate-600 text-sm font-bold transition-colors">
                     EN / JP
                 </button>
@@ -42,7 +39,7 @@
 
     <main class="flex-grow pt-24 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         <!-- ヘッダー -->
-        <div class="text-center mb-16 fade-in">
+        <div class="text-center mb-16">
             <h1 class="text-4xl md:text-6xl font-extrabold mb-4">
                 <span class="gradient-text" id="hero-title">誰でも興味を持つ</span><br>
                 <span id="hero-subtitle">不思議な世界へようこそ</span>
@@ -53,22 +50,22 @@
         </div>
 
         <!-- メインコンテンツ -->
-        <section id="daily" class="mb-20 fade-in">
+        <section id="daily" class="mb-20">
             <div class="flex items-center justify-between mb-6">
                 <h2 class="text-2xl font-bold text-white flex items-center gap-2">
-                    <span id="section-icon">⚡</span> 
+                    <span id="section-icon"></span> 
                     <span id="section-title">今日の「へぇ〜」発見</span>
                 </h2>
                 <div class="text-sm text-slate-400" id="date-display"></div>
             </div>
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                <!-- 画像エリア（ gradients + emoji で代替） -->
-                <div id="fact-visual" class="fact-bg-1 rounded-2xl p-1 overflow-hidden relative group h-64 md:h-80 shadow-2xl flex items-center justify-center transition-all duration-500">
-                    <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
-                    <span id="fact-emoji" class="text-9xl drop-shadow-2xl transform group-hover:scale-110 transition-transform duration-500">🪐</span>
-                    <div class="absolute bottom-4 left-4 right-4 text-center">
-                        <span class="bg-black/50 backdrop-blur-md text-xs font-bold px-3 py-1 rounded-full text-white border border-white/10" id="fact-id-badge">FACT #001</span>
+                <!-- ビジュアルエリア（グラデーション＋絵文字） -->
+                <div id="fact-visual" class="fact-bg-1 rounded-2xl p-1 overflow-hidden relative group h-64 md:h-80 shadow-2xl flex items-center justify-center">
+                    <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors"></div>
+                    <span id="fact-emoji" class="text-9xl drop-shadow-2xl transform group-hover:scale-110 transition-transform duration-300 select-none">🪐</span>
+                    <div class="absolute bottom-4 left-4 right-4 text-center pointer-events-none">
+                        <span class="bg-black/40 backdrop-blur-md text-xs font-bold px-3 py-1 rounded-full text-white border border-white/10" id="fact-id-badge">FACT #001</span>
                     </div>
                 </div>
 
@@ -83,7 +80,7 @@
                         <button onclick="likeFact()" class="flex-1 bg-slate-800 hover:bg-slate-700 active:scale-95 text-white py-4 rounded-xl font-bold transition-all flex items-center justify-center gap-2 border border-slate-700 hover:border-blue-500">
                             ❤️ <span id="like-label">いいね</span> (<span id="like-count">0</span>)
                         </button>
-                        <button onclick="nextFact()" class="px-6 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-bold transition-colors flex items-center gap-2">
+                        <button onclick="nextFact()" class="px-6 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-bold transition-colors flex items-center gap-2 shadow-lg shadow-blue-900/20">
                             <span id="next-label">次へ</span> →
                         </button>
                     </div>
@@ -99,8 +96,7 @@
     </footer>
 
     <script>
-        // データベース：日替わり用（31日分まで対応可能）
-        // 画像URLの代わりに、backgroundクラスと絵文字を指定
+        // データベース：日替わり用
         const factsDB = [
             { 
                 jp: { title: "金星の1日は地球の1年より長い", desc: "金星は非常にゆっくりと自転しているため、1回転するのに243地球日かかります。一方、太陽を一周する公転周期は225地球日です。" },
@@ -113,7 +109,7 @@
                 bg: "fact-bg-5", emoji: "🍯"
             },
             { 
-                jp: { title: "タコには3つの心臓がある", desc: "1つは全身に血液を送り、残り2つはエラに血液を送るために使われます。有趣的是，当章鱼游泳时，负责全身供血的心脏会停止跳动，所以它们更喜欢爬行。" },
+                jp: { title: "タコには3つの心臓がある", desc: "1つは全身に血液を送り、残り2つはエラに血液を送るために使われます。泳ぐときは全身用の心臓が止まるため、タコは泳ぐのを嫌がります。" },
                 en: { title: "Octopuses Have Three Hearts", desc: "One heart pumps blood to the body, while the other two pump it to the gills. Interestingly, the main heart stops beating when they swim, which is why they prefer crawling." },
                 bg: "fact-bg-6", emoji: "🐙"
             },
@@ -156,29 +152,27 @@
             }
         };
 
-        let currentLang = 'ja'; // 'ja' or 'en'
+        let currentLang = 'ja';
         let likes = 0;
+        let currentFactIndex = 0; // 現在表示中の事実のインデックス
 
-        // 今日の日付に基づいて事実を決定（日替わり機能）
-        function getTodaysFact() {
+        // 今日の日付に基づいて初期インデックスを決定（日替わり機能）
+        function initDailyFact() {
             const now = new Date();
             const start = new Date(now.getFullYear(), 0, 0);
             const diff = now - start;
             const oneDay = 1000 * 60 * 60 * 24;
             const dayOfYear = Math.floor(diff / oneDay);
             
+            currentFactIndex = dayOfYear % factsDB.length;
+            
             // 日付表示を更新
             document.getElementById('date-display').innerText = now.toLocaleDateString(currentLang === 'ja' ? 'ja-JP' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-            
-            // 配列の長さで割った余りを使うことで、循環させる
-            return factsDB[dayOfYear % factsDB.length];
         }
-
-        let currentFact = getTodaysFact();
 
         function render() {
             const t = uiText[currentLang];
-            const f = currentFact[currentLang];
+            const f = factsDB[currentFactIndex][currentLang];
 
             // UI更新
             document.getElementById('hero-title').innerText = t.heroTitle;
@@ -192,12 +186,13 @@
             // コンテンツ更新
             document.getElementById('fact-title').innerText = f.title;
             document.getElementById('fact-desc').innerText = f.desc;
-            document.getElementById('fact-emoji').innerText = currentFact.emoji;
-            document.getElementById('fact-id-badge').innerText = `${t.factPrefix}${String(factsDB.indexOf(currentFact) + 1).padStart(3, '0')}`;
+            document.getElementById('fact-emoji').innerText = factsDB[currentFactIndex].emoji;
+            document.getElementById('fact-id-badge').innerText = `${t.factPrefix}${String(currentFactIndex + 1).padStart(3, '0')}`;
             
             // 背景色更新
             const visual = document.getElementById('fact-visual');
-            visual.className = `${currentFact.bg} rounded-2xl p-1 overflow-hidden relative group h-64 md:h-80 shadow-2xl flex items-center justify-center transition-all duration-500`;
+            // クラスをリセットして再設定
+            visual.className = `${factsDB[currentFactIndex].bg} rounded-2xl p-1 overflow-hidden relative group h-64 md:h-80 shadow-2xl flex items-center justify-center`;
         }
 
         function toggleLanguage() {
@@ -206,21 +201,14 @@
         }
 
         function nextFact() {
-            // ランダムに次の事実を選ぶ（日替わりとは別に、手動でめくれる機能）
+            // ランダムに次の事実を選ぶ（現在と同じにならないように）
             let nextIndex;
             do {
                 nextIndex = Math.floor(Math.random() * factsDB.length);
-            } while (factsDB[nextIndex] === currentFact && factsDB.length > 1);
+            } while (nextIndex === currentFactIndex && factsDB.length > 1);
             
-            currentFact = factsDB[nextIndex];
-            
-            // フェードアニメーション
-            const content = document.querySelector('#daily .grid');
-            content.style.opacity = '0';
-            setTimeout(() => {
-                render();
-                content.style.opacity = '1';
-            }, 300);
+            currentFactIndex = nextIndex;
+            render(); // 即座に再描画（アニメーションなしで確実に表示）
         }
 
         function likeFact() {
@@ -231,11 +219,10 @@
             setTimeout(() => btn.classList.remove('scale-95'), 100);
         }
 
-        // 初期化
+        // 初期化実行
         document.addEventListener('DOMContentLoaded', () => {
+            initDailyFact();
             render();
-            // アニメーション用CSS追加
-            document.querySelector('#daily .grid').style.transition = 'opacity 0.3s ease';
         });
     </script>
 </body>
