@@ -6,16 +6,11 @@
     <title>誰でも興味を持つサイト｜Curiosity Hub</title>
     <meta name="description" content="日常の隙間にある「へぇ〜」を集めた不思議な世界。クリック1つで好奇心を刺激します。">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdn.jsdelivr.net/npm/fontsource-inter@5.0.0/index.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #e2e8f0; overflow-x: hidden; }
         .glass-panel { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1); }
         .gradient-text { background: linear-gradient(to right, #60a5fa, #c084fc, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .card-hover { transition: all 0.3s ease; }
-        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 10px 40px -10px rgba(96, 165, 250, 0.3); border-color: rgba(96, 165, 250, 0.5); }
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #0f172a; }
-        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
         .fade-in { animation: fadeIn 0.5s ease-in-out; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     </style>
@@ -44,10 +39,12 @@
                 <button onclick="generateDailyFact()" class="text-sm text-blue-400 hover:text-blue-300 underline cursor-pointer">次を表示</button>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                <div class="glass-panel rounded-2xl p-1 overflow-hidden relative group h-64 md:h-80">
+                <!-- 画像部分 -->
+                <div class="glass-panel rounded-2xl p-1 overflow-hidden relative group h-64 md:h-80 bg-slate-800">
                     <img id="fact-image" src="" alt="Discovery Image" class="w-full h-full object-cover rounded-xl transition-transform duration-700 group-hover:scale-105">
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent opacity-80"></div>
                 </div>
+                <!-- テキスト部分 -->
                 <div class="space-y-6">
                     <div class="glass-panel p-6 rounded-2xl border-l-4 border-blue-500">
                         <h3 id="fact-title" class="text-xl font-bold text-white mb-2">読み込み中...</h3>
@@ -68,20 +65,43 @@
     </footer>
 
     <script>
+        // 画像URLを直接指定するように変更（Unsplashの無料素材）
         const facts = [
-            { title: "ハチミツは腐らない", desc: "考古学者がエジプトのピラミッドで3000年前のハチミツを発見しましたが、それはまだ食べられる状態でした。", prompt: "Ancient Egyptian honey jar glowing in a dark pyramid chamber" },
-            { title: "タコには3つの心臓がある", desc: "1つは全身に血液を送り、残り2つはエラに血液を送るために使われます。", prompt: "Close up of an octopus underwater, bioluminescent details" },
-            { title: "雲の重さは500トン", desc: "ふわふわした入道雲ですが、その平均的な重量は約500トン（象100頭分）もあります。", prompt: "Massive cumulus cloud floating above green fields, golden hour sunlight" }
+            { 
+                title: "ハチミツは腐らない", 
+                desc: "考古学者がエジプトのピラミッドで3000年前のハチミツを発見しましたが、それはまだ食べられる状態でした。",
+                image: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=800&q=80" 
+            },
+            { 
+                title: "タコには3つの心臓がある", 
+                desc: "1つは全身に血液を送り、残り2つはエラに血液を送るために使われます。泳ぐときは全身用の心臓が止まるため、タコは泳ぐのを嫌がります。",
+                image: "https://images.unsplash.com/photo-1545671913-796372b99ffd?auto=format&fit=crop&w=800&q=80" 
+            },
+            { 
+                title: "雲の重さは500トン", 
+                desc: "ふわふわした入道雲ですが、その平均的な重量は約500トン（象100頭分）もあります。水滴が小さく分散しているため浮いています。",
+                image: "https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=800&q=80" 
+            }
         ];
+        
         let currentFactIndex = 0;
         let likes = 0;
 
         function generateDailyFact() {
             const fact = facts[currentFactIndex];
+            
+            // テキスト更新
             document.getElementById('fact-title').innerText = fact.title;
             document.getElementById('fact-desc').innerText = fact.desc;
-            // 画像はプレースホルダーを使用（本番ではAPI連携）
-            document.getElementById('fact-image').src = `https://placehold.co/600x400/1e293b/FFF?text=${encodeURIComponent(fact.title)}`;
+            
+            // 画像更新（フェードイン効果付き）
+            const imgEl = document.getElementById('fact-image');
+            imgEl.style.opacity = '0';
+            setTimeout(() => {
+                imgEl.src = fact.image;
+                imgEl.onload = () => { imgEl.style.opacity = '1'; };
+            }, 200);
+
             currentFactIndex = (currentFactIndex + 1) % facts.length;
         }
 
@@ -90,6 +110,7 @@
             document.getElementById('like-count').innerText = likes;
         }
 
+        // 初期表示
         document.addEventListener('DOMContentLoaded', generateDailyFact);
     </script>
 </body>
